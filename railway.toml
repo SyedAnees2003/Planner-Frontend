@@ -1,0 +1,16 @@
+[build]
+builder = "nixpacks"
+builderSettings = { "NIXPACKS_BUILD_CMD" = "npm install && npm run build" }
+
+[deploy]
+startCommand = "npm run preview"
+healthcheckPath = "/"
+restartPolicyType = "on_failure"
+
+[environments]
+  [environments.production]
+    [environments.production.variables]
+      VITE_API_URL = "https://your-backend-service.up.railway.app"
+
+[[static]]
+directory = "dist"
